@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sams.ui.AttendanceReportController" spacing="8">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Attendance Reports" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+    </HBox>
+    <Label text="Filter attendance records by student, subject, course, or date range." style="-fx-text-fill: #555555;" />
+    <GridPane hgap="8" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="20" />
+            <ColumnConstraints percentWidth="80" />
+        </columnConstraints>
+        <Label text="Student ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="studentIdField" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+        <Label text="Subject ID:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <TextField fx:id="subjectIdField" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+        <Label text="Course ID:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <TextField fx:id="courseIdField" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+        <Label text="Start Date:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <DatePicker fx:id="startDatePicker" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+        <Label text="End Date:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+        <DatePicker fx:id="endDatePicker" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+    </GridPane>
+
+    <HBox spacing="8">
+        <Button text="Load All" onAction="#handleLoadAll" />
+        <Button text="By Student" onAction="#handleFilterByStudent" />
+        <Button text="By Subject" onAction="#handleFilterBySubject" />
+        <Button text="By Course" onAction="#handleFilterByCourse" />
+        <Button text="By Date Range" onAction="#handleFilterByDateRange" />
+        <Button text="By Student+Date" onAction="#handleFilterByStudentAndDateRange" />
+    </HBox>
+
+    <Label fx:id="messageLabel" />
+    <TableView fx:id="reportTable" prefHeight="300" />
+</VBox>

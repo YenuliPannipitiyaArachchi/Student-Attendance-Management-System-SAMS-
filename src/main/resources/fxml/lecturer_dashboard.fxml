@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sams.ui.LecturerDashboardController">
+    <top>
+        <VBox spacing="4" BorderPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Label fx:id="welcomeLabel" text="Welcome" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+            <Label text="Lecturer dashboard" />
+            <Label fx:id="statusLabel" />
+        </VBox>
+    </top>
+    <left>
+        <VBox spacing="8" prefWidth="220">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Button text="Class Scheduling" onAction="#showClassSessionModule" maxWidth="1.7976931348623157E308" />
+            <Button text="Attendance" onAction="#showAttendanceModule" maxWidth="1.7976931348623157E308" />
+            <Button text="Logout" onAction="#handleLogout" maxWidth="1.7976931348623157E308" />
+        </VBox>
+    </left>
+    <center>
+        <AnchorPane fx:id="contentPane" prefHeight="620.0" prefWidth="900.0">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+        </AnchorPane>
+    </center>
+</BorderPane>

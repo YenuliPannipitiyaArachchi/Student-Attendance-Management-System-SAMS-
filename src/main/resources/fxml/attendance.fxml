@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.sams.ui.AttendanceController" spacing="8">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+    <GridPane hgap="8" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="20" />
+            <ColumnConstraints percentWidth="80" />
+        </columnConstraints>
+        <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="idField" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+        <Label text="Class Session:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <ComboBox fx:id="classSessionComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+        <Label text="Student:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <ComboBox fx:id="studentComboBox" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+        <Label text="Status:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <ChoiceBox fx:id="statusChoiceBox" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+    </GridPane>
+
+    <HBox spacing="8">
+        <Button text="Save" onAction="#handleSave" />
+        <Button text="Update" onAction="#handleUpdate" />
+        <Button text="Delete" onAction="#handleDelete" />
+        <Button text="Mark Present" onAction="#handleMarkPresent" />
+        <Button text="Mark Absent" onAction="#handleMarkAbsent" />
+        <Button text="Mark Late" onAction="#handleMarkLate" />
+    </HBox>
+
+    <Label fx:id="messageLabel" />
+    <TableView fx:id="attendanceTable" prefHeight="240" />
+</VBox>

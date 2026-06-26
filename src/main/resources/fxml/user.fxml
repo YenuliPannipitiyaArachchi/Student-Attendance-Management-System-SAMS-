@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sams.ui.UserController">
+    <top>
+        <VBox spacing="6" BorderPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Label text="User Management" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Manage application user accounts and roles." style="-fx-text-fill: #555555;"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="10" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <HBox spacing="10">
+                <Label text="User Account Details" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+            </HBox>
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100" halignment="RIGHT"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <RowConstraints minHeight="30"/>
+                <RowConstraints minHeight="30"/>
+                <RowConstraints minHeight="30"/>
+                <RowConstraints minHeight="30"/>
+
+                <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="idField" promptText="Auto-generated" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="usernameField" promptText="Username" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Password:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="passwordField" promptText="Password" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Role:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="roleComboBox" promptText="Select role" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="8">
+                <Button text="Save" onAction="#handleSave" />
+                <Button text="Update" onAction="#handleUpdate" />
+                <Button text="Delete" onAction="#handleDelete" />
+                <Button text="Refresh" onAction="#handleRefresh" />
+            </HBox>
+
+            <TableView fx:id="userTable" prefHeight="400" VBox.vgrow="ALWAYS"/>
+
+            <Label fx:id="messageLabel" />
+        </VBox>
+    </center>
+</BorderPane>
